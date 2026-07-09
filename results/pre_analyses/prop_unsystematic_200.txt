@@ -1,0 +1,6 @@
+# A tibble: 3 × 4
+  AgeGroup    n_true n_total prop_true
+  <fct>        <int>   <int>     <dbl>
+1 Children        10      43    0.233 
+2 Adolescents      6      75    0.08  
+3 Adults           2      41    0.0488

@@ -3,14 +3,17 @@
 ##############################
 
 # Written by: Camille Phaneuf-Hadd (cphaneuf@g.harvard.edu)
-# Last updated: 2/4/26
+# Last updated: 7/9/26
 
-# Inputs: WASI matrix reasoning, subjective perception of time, subjective value of money, and demographic data
+# Inputs: DD, WASI matrix reasoning, subjective perception of time, subjective value of money, and demographic data
 # Assesses:
+# - DD systematicity across age (for transparency)
 # - do WASI matrix reasoning age-adjusted t-scores change with age? (should be no!)
 # - do subjective perception of time ratings change with age? (open question!)
 # - do subjective value of money ratings change with age? (open question!)
 # Outputs: 
+# - png plots of DD systematicity across age
+# - txt files of unsystematic DD proportions across age
 # - png plot of WASI matrix reasoning age-adjusted t-score distribution
 # - png plot of WASI matrix reasoning age-adjusted t-scores across age
 # - txt file of WASI matrix reasoning regression
@@ -41,22 +44,28 @@ out_path <- '../results/pre_analyses/'
 
 # Read in data
 demog <- read.csv(paste0(in_path, "demog.csv"))
+dd <- read.csv(paste0(in_path, "dd.csv"), check.names = FALSE)
 wasi <- read.csv(paste0(in_path, "wasi.csv"))
 subj_time <- read.csv(paste0(in_path, "subj_time.csv"))
 subj_money <- read.csv(paste0(in_path, "subj_money.csv"))
 
 # Merge demog with other data
 demog_simp <- demog[, c("StudyID", "ExactAge")]
+dd <- merge(dd, demog[, c("StudyID", "ExactAge", "AgeGroup")], by = "StudyID")
 wasi <- merge(wasi, demog_simp, by = "StudyID")
 subj_time <- merge(subj_time, demog_simp, by = "StudyID") 
 subj_money <- merge(subj_money, demog_simp, by = "StudyID")
 
 # Get missing data counts
+length(dd$StudyID) # N = 159
 length(wasi$StudyID) # N = 157
 length(unique(subj_time$StudyID)) # N = 159
 length(unique(subj_money$StudyID)) # N = 159
 
 # Change variable types
+str(dd)
+dd$AgeGroup <- factor(dd$AgeGroup, levels = c("Children", "Adolescents", "Adults"))
+str(dd)
 str(wasi)
 wasi$StudyID <- as.factor(wasi$StudyID)
 str(wasi)
@@ -68,6 +77,81 @@ str(subj_money)
 subj_money$StudyID <- as.factor(subj_money$StudyID)
 subj_money$Amount <- factor(subj_money$Amount, levels = c("$10", "$20", "$100", "$200"))
 str(subj_money)
+
+### Systematicity Assessment -----
+
+# Get $20 DD data
+dd_20 <- dd[, c("StudyID", names(dd)[grepl("20,", names(dd))], "ExactAge", "AgeGroup")]
+
+# Get $200 DD data
+dd_200 <- dd[, c("StudyID", names(dd)[grepl("200,", names(dd))], "ExactAge", "AgeGroup")]
+
+# Order delays for the x-axis
+time_order <- c("tomorrow", "1 week", "1 month", "3 months", "6 months", "1 year")
+
+# Mark indifference point changes by > 20% of $20
+dd_20_long <- dd_20 %>% pivot_longer(cols = starts_with("$20, "),
+                                     names_to = "Delay",
+                                     values_to = "Indifference Point") %>%
+  mutate(Delay = gsub("^\\$20,\\s*", "", Delay),
+         Delay = factor(Delay, levels = time_order, ordered = TRUE)) %>%
+  arrange(StudyID, Delay) %>%
+  group_by(StudyID) %>%
+  mutate(any_increase = any(diff(`Indifference Point`) > 4, na.rm = TRUE)) %>% # 4 is 20% of $20
+  ungroup()
+
+# Mark indifference point changes by > 20% of $200
+dd_200_long <- dd_200 %>% pivot_longer(cols = starts_with("$200, "),
+                                       names_to = "Delay",
+                                       values_to = "Indifference Point") %>%
+  mutate(Delay = gsub("^\\$200,\\s*", "", Delay),
+         Delay = factor(Delay, levels = time_order, ordered = TRUE)) %>%
+  arrange(StudyID, Delay) %>%
+  group_by(StudyID) %>%
+  mutate(any_increase = any(diff(`Indifference Point`) > 40, na.rm = TRUE)) %>% # 40 is 20% of $200
+  ungroup()
+
+# Plot $20 DD data
+ggplot(dd_20_long, aes(x = Delay, y = `Indifference Point`, group = StudyID, color = any_increase)) +
+  geom_line(alpha = 0.5) +
+  geom_point(alpha = 0.5, size = 1.5) +
+  facet_grid(AgeGroup ~ .) +
+  scale_color_manual(name = "> 20% change",
+                     values = c(`TRUE` = light_orange, `FALSE` = "grey90"),
+                     labels = c(`TRUE` = "Unsystematic", `FALSE` = "Systematic")) +
+  agedd_theme
+ggsave(paste0(out_path, "systematicity_20.png"), width = 10, height = 10)
+
+# Summarize $20 DD data
+prop_true_20 <- dd_20_long %>% 
+  distinct(StudyID, AgeGroup, any_increase) %>%
+  group_by(AgeGroup) %>%
+  summarise(n_true = sum(any_increase, na.rm = TRUE), n_total = n(), prop_true = n_true / n_total)
+file_20 <- paste0(out_path, 'prop_unsystematic_20.txt')
+sink(file_20)
+prop_true_20
+sink()
+
+# Plot $200 DD data
+ggplot(dd_200_long, aes(x = Delay, y = `Indifference Point`, group = StudyID, color = any_increase)) +
+  geom_line(alpha = 0.5) +
+  geom_point(alpha = 0.5, size = 1.5) +
+  facet_grid(AgeGroup ~ .) +
+  scale_color_manual(name = "> 20% change",
+                     values = c(`TRUE` = dark_orange, `FALSE` = "grey90"),
+                     labels = c(`TRUE` = "Unsystematic", `FALSE` = "Systematic")) +
+  agedd_theme
+ggsave(paste0(out_path, "systematicity_200.png"), width = 10, height = 10)
+
+# Summarize $200 DD data
+prop_true_200 <- dd_200_long %>% 
+  distinct(StudyID, AgeGroup, any_increase) %>%
+  group_by(AgeGroup) %>%
+  summarise(n_true = sum(any_increase, na.rm = TRUE), n_total = n(), prop_true = n_true / n_total)
+file_200 <- paste0(out_path, 'prop_unsystematic_200.txt')
+sink(file_200)
+prop_true_200
+sink()
 
 ### Matrix Reasoning Visualizations -----
 
