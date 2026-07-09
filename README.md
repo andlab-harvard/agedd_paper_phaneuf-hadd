@@ -24,7 +24,7 @@ Contains demographic, task, and questionnaire data for study conducted within th
 
 *demographics.R* takes demographic data inputs from data/ and writes outputs to results/demographics/.
 
-*pre_analyses.R* takes demographic and questionnaire data inputs from data/ and writes outputs (from linear mixed-effects models and regression models) to results/pre_analyses/.
+*pre_analyses.R* takes demographic, task, and questionnaire data inputs from data/ and writes outputs (from systematicity check, linear mixed-effects models, and regression models) to results/pre_analyses/.
 
 *analyses.R* takes demographic, task, and questionnaire data inputs from data/ and writes outputs (from linear mixed-effects models, regression models, and directed acyclic graphs) to results/analyses/.
 
