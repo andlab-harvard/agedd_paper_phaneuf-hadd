@@ -4,7 +4,7 @@ Data and Code
 
 *to accompany*
 
-Phaneuf-Hadd, C.V., & Somerville, L.H. (under review). Time-Based Cognition and Working Memory Explain Changes in Delay Discounting Through Adolescence. *Journal of Cognition and Development*. doi: PENDING.
+Phaneuf-Hadd, C.V., & Somerville, L.H. (2026). Time-Based Cognition and Working Memory Explain Changes in Delay Discounting Through Adolescence. *Journal of Cognition and Development*. doi: 10.1080/15248372.2026.2705196.
 
 ## Developer Contact Information
 
