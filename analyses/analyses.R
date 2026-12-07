@@ -3,7 +3,7 @@
 ##########################
 
 # Written by: Camille Phaneuf-Hadd (cphaneuf@g.harvard.edu)
-# Last updated: 2/4/26
+# Last updated: 12/7/26
 
 ### Rundown -----
 
@@ -292,10 +292,10 @@ hist(nback$dprime_2back)
 
 # Save n-back performance distribution
 ggplot(data = nback, aes(x = dprime_2back)) +
-  scale_x_continuous(breaks = seq(-7, 3, by = 2)) +
-  geom_hline(yintercept = seq(0, 40, by = 8), colour = 'grey90') +
-  scale_y_continuous(breaks = seq(0, 40, by = 8)) + 
-  geom_histogram(binwidth = 1, alpha = .75, color = dark_green, fill = dark_green) +
+  scale_x_continuous(breaks = c(-1:5)) +
+  geom_hline(yintercept = seq(0, 35, by = 7), colour = 'grey90') +
+  scale_y_continuous(breaks = seq(0, 35, by = 7)) + 
+  geom_histogram(binwidth = .5, alpha = .75, color = dark_green, fill = dark_green) +
   labs(x = "N-Back Performance", y = "# of Participants") +
   agedd_theme
 ggsave(paste0(out_path, "nback_dist.png"), plot = last_plot(), width = 5, height = 5)
@@ -303,9 +303,9 @@ ggsave(paste0(out_path, "nback_dist.png"), plot = last_plot(), width = 5, height
 # Save n-back performance across linear age
 ggplot(nback, aes(x = ExactAge, y = dprime_2back)) +
   scale_x_continuous(breaks = seq(10, 20, 2)) +
-  geom_hline(yintercept = c(-6, -4, -2, 2), color = 'grey90') +
+  geom_hline(yintercept = seq(1.1, 4.4, by = 1.1), color = 'grey90') +
   geom_hline(yintercept = c(0), linetype = 'dashed') +
-  scale_y_continuous(breaks = round(seq(-6, 2, by = 2), 2)) +
+  scale_y_continuous(breaks = seq(0, 4.4, by = 1.1)) +
   geom_point(alpha = 1, size = 2.75, color = dark_green) +
   geom_smooth(method = "lm", size = 1.5, alpha = .5, color = dark_green, fill = dark_green) +
   labs(x = "Age (Years)", y = "Working Memory\n(N-Back Performance)") +
@@ -315,9 +315,9 @@ ggsave(paste0(out_path, "fig4d.png"), width = 5, height = 5)
 # Save n-back performance across smooth age
 ggplot(nback, aes(x = ExactAge, y = dprime_2back)) +
   scale_x_continuous(breaks = seq(10, 20, 2)) +
-  geom_hline(yintercept = c(-6, -4, -2, 2), color = 'grey90') +
+  geom_hline(yintercept = seq(1.1, 4.4, by = 1.1), color = 'grey90') +
   geom_hline(yintercept = c(0), linetype = 'dashed') +
-  scale_y_continuous(breaks = round(seq(-6, 2, by = 2), 2)) +
+  scale_y_continuous(breaks = seq(0, 4.4, by = 1.1)) +
   geom_point(alpha = 1, size = 2.75, color = dark_green) +
   geom_smooth(method = "loess", size = 1.5, alpha = .5, color = dark_green, fill = dark_green) +
   labs(x = "Age (Years)", y = "Working Memory\n(N-Back Performance)") +
@@ -601,8 +601,8 @@ arc.strength(dag2, data = dag_data, criterion = "cor") # Confirming that "cor" i
 # Essentially, we've produced a multiple mediation model.
 
 # Compare original DAG with pared-down DAG (BIC is default metric)
-bnlearn::score(dag, data = dag_data) # -2141.023
-bnlearn::score(dag2, data = dag_data) # -2128.28
+bnlearn::score(dag, data = dag_data) # -2047.932
+bnlearn::score(dag2, data = dag_data) # -2034.941
 # dag2 BIC is closer to 0 --> dag2 is the better fitting DAG
 
 # Note that there is not a way to make "prettier" version of a DAG in R (cannot change

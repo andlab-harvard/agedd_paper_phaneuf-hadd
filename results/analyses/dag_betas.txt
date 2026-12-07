@@ -22,8 +22,8 @@ Standard deviation of the residuals: 0.2679587
 Conditional density: $200 AUC | Age (Yrs) + N-Back + Time
 Coefficients:
  (Intercept)     Age (Yrs)        N-Back          Time  
- 0.089092619   0.050644857  -0.038321127  -0.002645657  
-Standard deviation of the residuals: 0.2655324 
+ 0.226852378   0.051314560  -0.073278883  -0.002612674  
+Standard deviation of the residuals: 0.2655825 
 
   Parameters of node Stroop (Gaussian distribution)
 
@@ -46,8 +46,8 @@ Standard deviation of the residuals: 6.355541
 Conditional density: N-Back | Age (Yrs)
 Coefficients:
 (Intercept)    Age (Yrs)  
-  -3.632184     0.232398  
-Standard deviation of the residuals: 1.482851 
+ 0.02424714   0.13007040  
+Standard deviation of the residuals: 0.7718689 
 
   Parameters of node BAS (Gaussian distribution)
 

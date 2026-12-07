@@ -3,7 +3,7 @@
 ##############################
 
 # Written by: Camille Phaneuf-Hadd (cphaneuf@g.harvard.edu)
-# Last updated: 7/9/26
+# Last updated: 12/7/26
 
 # Inputs: DD, WASI matrix reasoning, subjective perception of time, subjective value of money, and demographic data
 # Assesses:
@@ -17,9 +17,12 @@
 # - png plot of WASI matrix reasoning age-adjusted t-score distribution
 # - png plot of WASI matrix reasoning age-adjusted t-scores across age
 # - txt file of WASI matrix reasoning regression
-# - png plot of WASI matrix reasoning age-adjusted t-score distribution
-# - png plot of WASI matrix reasoning age-adjusted t-scores across age
-# - txt file of WASI matrix reasoning regression
+# - png plot of subjective perception of time rating distribution
+# - png plot of subjective perception of time ratings across age
+# - txt file of subjective perception of time mixed-effects model
+# - png plot of subjective value of money rating distribution
+# - png plot of subjective value of money ratings across age
+# - txt file of subjective value of money mixed-effects model
 
 ### Set up Script -----
 

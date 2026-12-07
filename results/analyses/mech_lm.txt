@@ -51,19 +51,19 @@ Call:
 lm(formula = dprime_2back ~ ExactAge, data = nback)
 
 Residuals:
-    Min      1Q  Median      3Q     Max 
--6.3425 -0.9278  0.3189  1.0629  2.4686 
+     Min       1Q   Median       3Q      Max 
+-2.12939 -0.52488  0.02281  0.61249  1.66804 
 
 Coefficients:
             Estimate Std. Error t value Pr(>|t|)    
-(Intercept)  -3.4642     0.6544  -5.294 4.42e-07 ***
-ExactAge      0.2201     0.0408   5.394 2.79e-07 ***
+(Intercept)  0.09219    0.33687   0.274    0.785    
+ExactAge     0.12507    0.02100   5.955 1.92e-08 ***
 ---
 Signif. codes:  0 ‘***’ 0.001 ‘**’ 0.01 ‘*’ 0.05 ‘.’ 0.1 ‘ ’ 1
 
-Residual standard error: 1.511 on 143 degrees of freedom
-Multiple R-squared:  0.1691,	Adjusted R-squared:  0.1632 
-F-statistic: 29.09 on 1 and 143 DF,  p-value: 2.787e-07
+Residual standard error: 0.7779 on 143 degrees of freedom
+Multiple R-squared:  0.1987,	Adjusted R-squared:  0.1931 
+F-statistic: 35.46 on 1 and 143 DF,  p-value: 1.925e-08
 
 
 
